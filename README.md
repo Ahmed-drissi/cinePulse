@@ -62,7 +62,7 @@ mini-projet/
 │   ├── apriori_data.pkl                     # 59 règles Apriori + bornes de discrétisation (budget/popularité)
 │   └── apriori_rules.pkl                    # Export intermédiaire des règles Apriori
 └── notebook/
-    └── CinePulse_Miner_Project_v3.ipynb     # Notebook complet : EDA, nettoyage, ACP, modèles & export
+    └── CinePulse_Miner_Project_v3.ipynb     # Notebook complet : EDA, nettoyage, modèles & export
 ```
 
 ---
@@ -74,11 +74,10 @@ Le notebook [`notebook/CinePulse_Miner_Project_v3.ipynb`](notebook/CinePulse_Min
 1. **Chargement & Audit** : `4 803` films bruts (`1 037` films avec budget nul et `1 427` avec recettes nulles).
 2. **Nettoyage & Preuve visuelle (échelle logarithmique)** : suppression des valeurs aberrantes (`budget < 10 000 $` ou `revenue < 10 000 $`) et des lignes incomplètes (`runtime`, `vote_average`), conservant **`3 205` films valides**.
 3. **Feature Engineering** : parsing JSON multi-genres, `log1p(budget)`, `log1p(revenue)`, variable cible `is_profitable`, et encodage multi-hot (`23` variables explicatives au total).
-4. **Analyse en Composantes Principales (ACP)** : projection 2D après standardisation (`21,99 %` de variance expliquée cumulée sur PC1 + PC2).
-5. **Évaluation Train/Test (80 % / 20 %, `2 564` train / `641` test, `random_state=42`)** :
+4. **Évaluation Train/Test (80 % / 20 %, `2 564` train / `641` test, `random_state=42`)** :
    - **Régression Linéaire** : `RMSE (échelle log) = 1.2914` | `R² = 0.5116`
    - **Régression Logistique** : `Accuracy = 73,17 %` (`F1-score = 0,70` pour la classe `0` et `0,75` pour la classe `1`)
-6. **Règles d'association Apriori** (`min_support = 0.05`, `confidence >= 0.5`) : **`59` règles** ciblant `Profitable_Yes` ou `Profitable_No`.
+5. **Règles d'association Apriori** (`min_support = 0.05`, `confidence >= 0.5`) : **`59` règles** ciblant `Profitable_Yes` ou `Profitable_No`.
 
 ---
 
